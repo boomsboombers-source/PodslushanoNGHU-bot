@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile config.py *)",
+      "Bash(python -m py_compile services\\text.py *)",
+      "Bash(python -m py_compile bot.py *)",
+      "Bash(python -m py_compile handlers\\user.py *)",
+      "Bash(python -m py_compile handlers\\admin.py *)",
+      "Bash(python -m py_compile services\\storage.py *)",
+      "Bash(python -m py_compile services\\scheduler.py *)",
+      "Bash(python -m py_compile plugins\\birthdays.py *)",
+      "Bash(python -m py_compile plugins\\events.py *)",
+      "Bash(python -m py_compile plugins\\film_game.py *)",
+      "Bash(python -m py_compile plugins\\santa.py *)",
+      "Bash(python -m py_compile plugins\\contest.py *)",
+      "Bash(python -m py_compile plugins\\polls.py *)",
+      "Bash(python -c \"from config import STAFF_IDS, ADMIN_IDS, MODERATOR_IDS; print('STAFF_IDS type:', type(STAFF_IDS).__name__); print('STAFF_IDS:', STAFF_IDS); assert isinstance(STAFF_IDS, set), 'STAFF_IDS must be a set'; print('OK: STAFF_IDS is a set')\" *)",
+      "Bash(python -c \"from services.text import get_user_mode; from config import ADMIN_IDS, MODERATOR_IDS; print('admin:', get_user_mode(1088467220, ADMIN_IDS, MODERATOR_IDS)); print('moder:', get_user_mode(5904499737, ADMIN_IDS, MODERATOR_IDS)); print('default:', get_user_mode(123456789, ADMIN_IDS, MODERATOR_IDS))\" *)",
+      "Bash(python -c \"\nimport sys\nsys.path.insert(0, '.')\n\n# Проверка config\nfrom config import BOT_TOKEN, STAFF_IDS, ADMIN_IDS, MODERATOR_IDS, get_theme, THEMES\nassert isinstance(STAFF_IDS, set), 'STAFF_IDS must be set'\nassert 1088467220 in STAFF_IDS\nassert 5904499737 in STAFF_IDS\nassert 999999999 not in STAFF_IDS\nprint('config.py: OK')\n\n# Проверка services/text\nfrom services.text import esc, strip_command_prefix, strip_command_and_target, get_user_mode, get_main_keyboard\nassert esc('test<>&') == 'test&lt;&gt;&amp;'\nassert strip_command_prefix('!cmd arg', '!cmd') == 'arg'\nassert get_user_mode(1088467220) == 'admin'\nassert get_user_mode(5904499737) == 'moder'\nassert get_user_mode(999999999) == 'default'\nprint('services/text.py: OK')\n\n# Проверка services/plugin_registry\nfrom services.plugin_registry import register, get_all, is_empty\nassert is_empty()\nprint('services/plugin_registry.py: OK')\n\nprint('ALL CHECKS PASSED')\n\" *)",
+      "Bash(python -c \"import sys; sys.path.insert(0,'.'); from config import STAFF_IDS; print('STAFF_IDS:', STAFF_IDS, type(STAFF_IDS).__name__); from services.text import get_user_mode; print('admin:', get_user_mode(1088467220)); print('moder:', get_user_mode(5904499737)); print('default:', get_user_mode(999999999)); print('ALL OK')\" *)",
+      "Bash(python -m py_compile services\\database.py *)",
+      "Bash(python -m py_compile services\\media.py *)",
+      "Bash(python -m py_compile services\\plugin_registry.py *)",
+      "Bash(python -m py_compile handlers\\moderation.py *)",
+      "Bash(python -m py_compile handlers\\polls.py *)",
+      "Bash(git status)",
+      "Bash(dir *)",
+      "Bash(C:\\Program Files\\Git\\cmd\\git.exe *)"
+    ]
+  },
+  "$version": 4
+}
